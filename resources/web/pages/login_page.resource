@@ -6,11 +6,12 @@ Resource   ../../../variables/web_variables.resource
 ${USERNAME_INPUT}    id:user-name
 ${PASSWORD_INPUT}    id:password
 ${LOGIN_BUTTON}      id:login-button
-${PRODUCTS_TITLE}    css:span.title
+${LOGIN_ERROR}       css:h3[data-test="error"]
+${CHROME_OPTIONS}    add_argument("--disable-features=PasswordLeakDetection");add_experimental_option("prefs", {"credentials_enable_service": False, "profile.password_manager_enabled": False, "profile.password_manager_leak_detection": False})
 
 *** Keywords ***
 Open Login Page
-    Open Browser    ${WEB_BASE_URL}    ${BROWSER}
+    Open Browser    ${WEB_BASE_URL}    ${BROWSER}    options=${CHROME_OPTIONS}
     Maximize Browser Window
     Wait Until Element Is Visible    ${USERNAME_INPUT}    ${TIMEOUT}
 
@@ -20,6 +21,13 @@ Login With Credentials
     Input Password    ${PASSWORD_INPUT}    ${password}
     Click Element    ${LOGIN_BUTTON}
 
-Verify Products Page
-    Wait Until Element Is Visible    ${PRODUCTS_TITLE}    ${TIMEOUT}
-    Element Text Should Be    ${PRODUCTS_TITLE}    Products
+Verify Login Page
+    Wait Until Element Is Visible    ${USERNAME_INPUT}    ${TIMEOUT}
+
+Verify Login Error
+    [Arguments]    ${expected_message}
+    Wait Until Element Is Visible    ${LOGIN_ERROR}    ${TIMEOUT}
+    Element Text Should Be    ${LOGIN_ERROR}    ${expected_message}
+
+Close Web Browser
+    Close All Browsers
