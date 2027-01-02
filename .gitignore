@@ -3,6 +3,9 @@
 
 # Robot Framework test results
 results/
+log.html
+output.xml
+report.html
 
 # Python cache
 __pycache__/
