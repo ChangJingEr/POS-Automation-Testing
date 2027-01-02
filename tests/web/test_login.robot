@@ -42,3 +42,10 @@ TC_WEB_005 Logout And Login Again
     Verify Login Page
     Login With Credentials    ${STANDARD_USERNAME}    ${STANDARD_PASSWORD}
     Verify Products Page
+
+TC_WEB_006 Empty Username And Password
+    [Documentation]    驗證帳號與密碼皆空白時，系統會顯示帳號必填錯誤。
+    [Tags]    web    login    boundary
+    Open Login Page
+    Login With Credentials    ${EMPTY}    ${EMPTY}
+    Verify Login Error    Epic sadface: Username is required
